@@ -3,110 +3,197 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Requiem Order Launcher — Download &amp; Join the Server</title>
-<meta name="description" content="Download the official Requiem Order Minecraft launcher for Android and join our server in minutes." />
+<title>Requiem Order — Official Launcher &amp; Server</title>
+<meta name="description" content="Download the official Requiem Order Minecraft launcher for Android and join the server in minutes." />
+<meta name="theme-color" content="#0C0909" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Requiem Order — Official Launcher" />
+<meta property="og:description" content="Download the launcher, join the server, link your WhatsApp account, claim your Geass." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --crimson: #D32F2F; --crimson-dark: #3A0D0D; --gold: #D4AF37; --gold-dark: #B8860B;
-    --bg: #0C0909; --surface: #171010; --border: #4A2B2B; --text: #F5EDE6;
+  :root{
+    --crimson:#D32F2F; --crimson-deep:#8E1616; --panel:#171010; --panel-2:#1E1313;
+    --border:#4A2B2B; --gold:#D4AF37; --gold-soft:#E8C968; --ink:#F5EDE6; --muted:#B09A8A;
+    --bg:#0C0909;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-  header { text-align: center; padding: 36px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
-  h1 { color: var(--gold); font-size: 2rem; letter-spacing: 1px; }
-  .sub { color: var(--crimson); font-weight: 600; margin-top: 6px; }
-  .cta {
-    display: inline-block; margin: 24px auto 8px; background: var(--crimson); color: #fff;
-    padding: 14px 34px; border-radius: 10px; font-size: 1.1rem; font-weight: 700; text-decoration: none;
-    border: 2px solid var(--gold); box-shadow: 0 0 18px rgba(211,47,47,.35);
-  }
-  .cta:hover { background: var(--gold-dark); }
-  .meta { font-size: .85rem; color: #b09a8a; margin-top: 10px; }
-  h2 { color: var(--gold); margin: 34px 0 12px; font-size: 1.3rem; border-left: 4px solid var(--crimson); padding-left: 12px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
-  ol, ul { padding-left: 22px; }
-  li { margin: 8px 0; }
-  code {
-    background: var(--crimson-dark); color: var(--gold); padding: 2px 8px; border-radius: 6px;
-    font-family: monospace; font-size: .95em; word-break: break-all;
-  }
-  .addr { font-size: 1.15rem; font-weight: 700; }
-  .warn { border-left: 4px solid var(--gold); background: #221414; padding: 12px 16px; border-radius: 8px; margin: 14px 0; }
-  .step b { color: var(--gold); }
-  footer { text-align: center; color: #8a7264; font-size: .85rem; margin-top: 48px; border-top: 1px solid var(--border); padding-top: 20px; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Cinzel',serif}
+
+  /* ambient glow */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(60% 40% at 50% -5%, rgba(211,47,47,.16), transparent 70%),
+               radial-gradient(40% 30% at 85% 110%, rgba(212,175,55,.08), transparent 70%);}
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px 90px}
+
+  /* ── hero ── */
+  header{text-align:center;padding:64px 16px 40px;border-bottom:1px solid var(--border);position:relative}
+  .sigil{width:92px;height:92px;margin:0 auto 18px;border-radius:22px;position:relative;
+    background:linear-gradient(145deg,#3A0D0D,#260707);border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:44px;
+    box-shadow:0 0 34px rgba(211,47,47,.28), inset 0 0 18px rgba(212,175,55,.12)}
+  .overline{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:var(--muted);font-weight:600}
+  h1{font-family:'Cinzel',serif;font-size:clamp(1.9rem,6vw,2.9rem);font-weight:900;letter-spacing:.06em;
+    background:linear-gradient(180deg,#F7E7B4,var(--gold) 55%,#9C7A1C);-webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:8px 0 6px;text-shadow:0 2px 24px rgba(212,175,55,.15)}
+  .tag{color:var(--muted);font-size:.98rem;max-width:520px;margin:0 auto}
+  .tag b{color:var(--gold-soft)}
+  .cta-row{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#E23A3A,var(--crimson-deep));
+    color:#fff;padding:15px 34px;border-radius:12px;font-weight:700;font-size:1.05rem;text-decoration:none;
+    border:1px solid var(--gold);box-shadow:0 6px 22px rgba(211,47,47,.35);transition:transform .15s, box-shadow .15s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(211,47,47,.45)}
+  .cta.alt{background:transparent;color:var(--gold);border:1px solid var(--border)}
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .chip{font-size:.78rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 14px;background:var(--panel)}
+  .chip b{color:var(--gold-soft)}
+
+  /* ── address banner ── */
+  .addr-banner{margin:-1px auto 0;max-width:720px;background:var(--panel-2);border:1px solid var(--border);
+    border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+    box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  .addr-banner .lbl{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+  .addr-banner code{background:none;color:var(--gold);font-size:1.06rem;font-weight:700;padding:0;letter-spacing:.03em}
+  .copy{background:var(--crimson);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:600;font-size:.85rem;cursor:pointer}
+  .copy:active{background:var(--crimson-deep)}
+
+  /* ── sections ── */
+  h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.28rem;letter-spacing:.04em;
+    margin:52px 0 18px;display:flex;align-items:center;gap:12px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(145deg,#3A0D0D,#260707);border:1px solid var(--gold);font-size:.95rem;color:var(--gold-soft)}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px 26px;margin-bottom:14px}
+  ol.steps{list-style:none;counter-reset:s;padding:0}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px;margin:0}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--gold-soft);
+    background:linear-gradient(145deg,#3A0D0D,#260707);border:1px solid var(--border)}
+  ol.steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:1px;background:var(--border)}
+  ol.steps li:last-child{padding-bottom:0}
+  ol.steps li:last-child::after{display:none}
+  ol.steps li b{color:#fff}
+  ol.steps li:last-child b{color:var(--gold-soft)}
+  ul.plain{list-style:none;padding:0}
+  ul.plain li{padding:6px 0 6px 26px;position:relative}
+  ul.plain li::before{content:"◆";position:absolute;left:2px;color:var(--crimson);font-size:.7rem;top:14px}
+  code{background:#2A1111;color:var(--gold);padding:3px 9px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em;word-break:break-all}
+  .addr-big{font-size:1.12rem;font-weight:700;color:var(--gold)}
+  .note{border-left:3px solid var(--gold);background:#221414;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0 4px;font-size:.92rem;color:var(--muted)}
+  .note b{color:var(--gold-soft)}
+
+  details{border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+  summary{cursor:pointer;padding:15px 20px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:1.2rem;font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 20px 16px;color:var(--muted);font-size:.94rem}
+
+  footer{text-align:center;color:#7d6657;font-size:.82rem;margin-top:60px;border-top:1px solid var(--border);padding-top:26px;letter-spacing:.04em}
+  footer .sep{color:var(--crimson);margin:0 8px}
+  @media (max-width:560px){.card{padding:18px 16px}ol.steps li{padding-left:46px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>⚔ Requiem Order Launcher</h1>
-    <div class="sub">Official Android launcher — Crimson &amp; Gold Edition</div>
-    <a class="cta" href="RequiemOrder-Launcher-1.0.1-arm64.apk" download>⬇ Download APK (42.8 MB)</a>
-    <div class="meta">Version 1.0.1-requiem · Requires Android 9.0+ · arm64 (all modern phones) · No account needed — free</div>
+    <div class="sigil">⚔</div>
+    <div class="overline">Requiem Order · Official</div>
+    <h1>REQUIEM ORDER LAUNCHER</h1>
+    <p class="tag">The community's own Android launcher — <b>crimson &amp; gold edition</b>. Built on the open-source Horizon engine, themed for the Order. Join the server, earn your Geass.</p>
+    <div class="cta-row">
+      <a class="cta" href="RequiemOrder-Launcher-1.0.1-arm64.apk" download>⬇ Download Launcher</a>
+      <a class="cta alt" href="#join">Server address ↓</a>
+    </div>
+    <div class="chips">
+      <span class="chip">Version <b>1.0.1-requiem</b></span>
+      <span class="chip"><b>Android 9+</b></span>
+      <span class="chip"><b>42.8 MB</b> · free</span>
+      <span class="chip"><b>No account</b> needed</span>
+    </div>
   </header>
 
-  <h2>1 — Install the App (Android)</h2>
-  <div class="card">
-    <ol class="step">
-      <li><b>Download</b> the APK using the button above. On your phone, open the notification or your Downloads folder and tap the file.</li>
-      <li><b>Allow the install:</b> Android will warn “unknown apps / install blocked” because this isn’t the Play Store. Tap <b>Settings</b> → enable <b>“Allow from this source”</b> for your browser, then go back and tap <b>Install</b>.</li>
-      <li><b>Open “Requiem Order”</b> from your home screen. You’ll see the crimson Requiem theme and a server card with our address already displayed.</li>
-    </ol>
-    <div class="warn">⚠ If Chrome says “file might be harmful,” that’s the standard warning for <i>every</i> APK outside the Play Store. Our APK is built from the open-source Horizon launcher with only visual rebranding — no functionality was changed.</div>
+  <div class="addr-banner">
+    <div>
+      <div class="lbl">Official server address</div>
+      <code>dismissed-cp.tun.ply.gg</code>
+    </div>
+    <button class="copy" onclick="navigator.clipboard.writeText('dismissed-cp.tun.ply.gg');this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy',1800)">Copy</button>
   </div>
 
-  <h2>2 — First Launch</h2>
+  <h2><span class="n">1</span> Install the App</h2>
   <div class="card">
-    <ol class="step">
-      <li>On first launch the app downloads its game engine files (a one-time ~50 MB process). Keep Wi-Fi on and wait for it to finish.</li>
-      <li>The <b>Play tab</b> is your home. At the top you’ll find the <b>Requiem Order — Official Server</b> card with the address and join steps.</li>
-      <li>You can adjust render distance, controls and graphics in <b>Settings</b> if your phone is older.</li>
+    <ol class="steps">
+      <li><b>Download</b> the launcher with the button above and tap the file in your notifications or Downloads folder.</li>
+      <li><b>Allow the install.</b> Android warns about "unknown apps" for anything outside the Play Store — tap <b>Settings → Allow from this source</b> for your browser, then return and tap <b>Install</b>.</li>
+      <li><b>Open “Requiem Order”</b> from your home screen — the crimson Requiem theme greets you, with the server card ready.</li>
     </ol>
+    <div class="note">⚠ Chrome's “file might be harmful” warning appears for <b>every</b> APK outside the Play Store. This launcher is the open-source Horizon project with visual rebranding only — no functionality was changed.</div>
   </div>
 
-  <h2>3 — Join the Requiem Order Server</h2>
+  <h2><span class="n">2</span> First Launch</h2>
   <div class="card">
-    <ol class="step">
-      <li>Tap <b>Play</b> → <b>Add Server</b> (or edit an existing entry).</li>
-      <li>Server name: <code>Requiem Order</code></li>
-      <li class="addr">Server address: <code>dismissed-cp.tun.ply.gg</code></li>
-      <li>Port: leave as default (<code>25565</code>). Tap <b>Save</b>, then double-tap the server to join.</li>
-      <li>The server runs <b>Java 1.21.11</b> — the launcher handles this automatically, no version picking needed.</li>
+    <ol class="steps">
+      <li>On first launch the app fetches its game engine files — a <b>one-time ~50&nbsp;MB</b> download. Stay on Wi-Fi until it finishes.</li>
+      <li>The <b>Play tab</b> is your home. The <b>Requiem Order — Official Server</b> card at the top already shows the address and join steps.</li>
+      <li>Older phone? Lower render distance and graphics in <b>Settings</b> for smooth gameplay.</li>
     </ol>
   </div>
 
-  <h2>4 — Link Your WhatsApp Account (get your coins &amp; Geass)</h2>
+  <h2 id="join"><span class="n">3</span> Join the Server</h2>
   <div class="card">
-    <ol class="step">
-      <li>In the Requiem Order WhatsApp group, send <code>.mclink</code> — the bot replies with a 6-character code (starts with <code>RQ-</code>).</li>
-      <li>Code is valid for <b>10 minutes</b> and works once.</li>
-      <li>Join the Minecraft server and type in chat: <code>/link RQ-XXXXXX</code></li>
-      <li>Done — your account is linked. Your coins, Geass and progress now connect to your WhatsApp identity, and your username is protected.</li>
+    <ol class="steps">
+      <li>Tap <b>Play → Add Server</b>.</li>
+      <li>Name: <code>Requiem Order</code></li>
+      <li>Address: <span class="addr-big">dismissed-cp.tun.ply.gg</span> — leave the port at the default.</li>
+      <li><b>Save</b>, then double-tap the server to enter. The server runs <b>Java 1.21.11</b>; the launcher handles versions automatically.</li>
     </ol>
-    <div class="warn">💡 Already linked before? You don’t need to link again — just join and play.</div>
   </div>
 
-  <h2>5 — What to Expect In-Game</h2>
+  <h2><span class="n">4</span> Link Your WhatsApp Account</h2>
   <div class="card">
-    <ul>
-      <li>You spawn at the <b>Throne Hall in the taiga</b> — read the sign boards (Rules, Quest board, Notice) at the entrance.</li>
-      <li>Talk to <b>Euphemia</b> at the door to start your story quests and get your starter kit.</li>
-      <li>Choose your class, earn <b>Geass</b> from C.C., duel other players (<code>/duel</code>), and claim land to build.</li>
+    <ol class="steps">
+      <li>Send <code>.mclink</code> in the Requiem Order WhatsApp group. The bot replies with a 6-character code starting <code>RQ-</code>.</li>
+      <li>The code is valid <b>10 minutes</b> and works once.</li>
+      <li>Join the server and type in chat: <code>/link RQ-XXXXXX</code></li>
+      <li>Your account is linked — coins, Geass and progress connect to your WhatsApp identity, and your username is protected.</li>
+    </ol>
+    <div class="note">💡 Linked before? You don't need to link again — just join and play.</div>
+  </div>
+
+  <h2><span class="n">5</span> Your First Day</h2>
+  <div class="card">
+    <ul class="plain">
+      <li>You spawn at the <b>Throne Hall</b> in the taiga — read the sign boards at the entrance: Rules, Quest board, Notices.</li>
+      <li>Speak to <b>Euphemia</b> at the door to begin the story and receive your starter kit.</li>
+      <li>Choose your class, earn your <b>Geass</b> from C.C., challenge rivals with <code>/duel</code>, and claim land to build your legacy.</li>
     </ul>
   </div>
 
-  <h2>Troubleshooting</h2>
-  <div class="card">
-    <ul>
-      <li><b>“Can’t connect / connection timed out”:</b> check the address is exactly <code>dismissed-cp.tun.ply.gg</code> — no <code>http://</code>, no port needed. If it still fails, your mobile DNS may be blocking it; switching Wi-Fi↔mobile data usually fixes it.</li>
-      <li><b>App crashes on launch:</b> make sure you have ~200 MB free storage and Android 9 or newer, then reinstall.</li>
-      <li><b>Link code expired:</b> just send <code>.mclink</code> again for a fresh one.</li>
-      <li><b>Still stuck?</b> Ask in the WhatsApp group — an admin will help.</li>
-    </ul>
-  </div>
+  <h2><span class="n">?</span> Troubleshooting</h2>
+  <details>
+    <summary>Can't connect / connection timed out</summary>
+    <div class="body">Check the address is exactly <code>dismissed-cp.tun.ply.gg</code> — no <code>http://</code>, no port needed. If it still fails on mobile data, your carrier's DNS may be blocking it; switching Wi-Fi ↔ mobile data (or the 1.1.1.1 app) resolves it.</div>
+  </details>
+  <details>
+    <summary>App crashes on launch</summary>
+    <div class="body">Ensure ~200 MB free storage and Android 9 or newer, then reinstall the APK.</div>
+  </details>
+  <details>
+    <summary>Link code expired</summary>
+    <div class="body">Codes last 10 minutes and are single-use. Just send <code>.mclink</code> again for a fresh one.</div>
+  </details>
+  <details>
+    <summary>Still stuck?</summary>
+    <div class="body">Ask in the Requiem Order WhatsApp group — an admin will help you directly.</div>
+  </details>
 
-  <footer>Requiem Order Launcher 1.0.1 · Built on the open-source Horizon launcher (Rust) · Theme &amp; identity by Requiem Order · gg.requiemorder.launcher</footer>
+  <footer>
+    REQUIEM ORDER LAUNCHER 1.0.1<span class="sep">◆</span>Built on the open-source Horizon engine (Rust)<span class="sep">◆</span>Theme by the Order<br>
+    <span style="letter-spacing:.2em;font-size:.72rem">RISE · COLLECT · DOMINATE</span>
+  </footer>
 </div>
 </body>
 </html>
